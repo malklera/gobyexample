@@ -74,8 +74,8 @@ func main() {
 	fmt.Printf("pointer: %p\n", &p)
 
 	// When formatting outputs you will often want to
-	// control the width and/or precision of the result.
-	// To specify the width of the output, use a
+	// control the padding and/or precision of the result.
+	// To specify the pad of the output, use a
 	// number after the `%` in the verb. By default the
 	// result will be right-justified and padded with
 	// spaces. Notice that this specify the minimum
