@@ -45,8 +45,8 @@ func main() {
 	}
 
 	// If the data is a struct we can use the `{{.FieldName}}` action to access
-	// its fields. The fields should be exported to be accessible when a
-	// template is executing.
+	// its fields. The fields must be exported to be accessible when a
+	// template is executing, otherwise it is silently ignored.
 	t2 := Create("t2", "Name: {{.Name}}\n")
 
 	t2.Execute(os.Stdout, struct {
@@ -54,7 +54,7 @@ func main() {
 	}{"Jane Doe"})
 
 	// The same applies to maps; with maps there is no restriction on the
-	// case of key names.
+	// case of key names, just that they have to be the same.
 	t2.Execute(os.Stdout, map[string]string{
 		"Name": "Mickey Mouse",
 	})
