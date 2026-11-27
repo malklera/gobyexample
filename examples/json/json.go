@@ -131,16 +131,7 @@ func main() {
 	// stream JSON encodings directly to `io.Writer`s like
 	// `os.Stdout` or even HTTP response bodies.
 	d := map[string]int{"apple": 5, "lettuce": 7}
-	enc := json.NewEncoder(os.Stdout)
-	if err := enc.Encode(d); err != nil {
-		panic(err)
-	}
-
-	// Streaming reads from `io.Reader`s like `os.Stdin`
-	// or HTTP request bodies is done with `json.Decoder`.
-	dec := json.NewDecoder(strings.NewReader(str))
-	res1 := rspTag{}
-	if err := dec.Decode(&res1); err != nil {
+	if err := json.MarshalWrite(os.Stdout, d); err != nil {
 		panic(err)
 	}
 
@@ -150,8 +141,10 @@ func main() {
 
 	// Streaming reads from `io.Reader`s like `os.Stdin`
 	// or HTTP request bodies is done with `json.UnmarshalRead`.
-	res1 := respTag{}
-	_ = json.UnmarshalRead(strings.NewReader(str), &res1)
+	res1 := rspTag{}
+	if err := json.UnmarshalRead(strings.NewReader(str), &res1); err != nil {
+		panic(err)
+	}
 	fmt.Println(res1)
 	fmt.Println()
 

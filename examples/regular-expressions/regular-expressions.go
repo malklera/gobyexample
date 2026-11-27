@@ -14,7 +14,7 @@ func main() {
 
 	// This tests whether a pattern matches a string.
 	match, _ := regexp.MatchString("p([a-z]+)ch", "peach")
-	fmt.Println(match)
+	fmt.Println("regexp.MatchString(\"p([a-z]+)ch\", \"peach\"):", match)
 
 	// Above we used a string pattern directly, but for
 	// other regexp tasks you'll need to `Compile` an
