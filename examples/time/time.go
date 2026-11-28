@@ -13,7 +13,14 @@ func main() {
 
 	// We'll start by getting the current time.
 	now := time.Now()
-	p(now)
+	p("time.Now():", now)
+	p(".Now().Format(DateOnly):", now.Format(time.DateOnly))
+
+	year, month, day := now.Date()
+	p("year:", year)
+	p("month:", month)
+	p("day:", day)
+	p()
 
 	// You can build a `time` struct by providing the
 	// year, month, day, etc. Times are always associated
