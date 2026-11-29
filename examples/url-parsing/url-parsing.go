@@ -52,6 +52,6 @@ func main() {
 	// if you only want the first value.
 	fmt.Println("u.RawQuery:", u.RawQuery)
 	m, _ := url.ParseQuery(u.RawQuery)
-	fmt.Println(m)
-	fmt.Println(m["k"][0])
+	fmt.Println("url.ParseQuery(u.RawQuery):", m)
+	fmt.Println(`m["k"][0]:`, m["k"][0])
 }

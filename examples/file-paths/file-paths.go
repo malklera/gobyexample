@@ -29,8 +29,8 @@ func main() {
 	// `Dir` and `Base` can be used to split a path to the
 	// directory and the file. Alternatively, `Split` will
 	// return both in the same call.
-	fmt.Println("Dir(p):", filepath.Dir(p))
-	fmt.Println("Base(p):", filepath.Base(p))
+	fmt.Println("filepath.Dir(p):", filepath.Dir(p))
+	fmt.Println("filepath.Base(p):", filepath.Base(p))
 
 	// We can check whether a path is absolute.
 	fmt.Println(filepath.IsAbs("dir/file"))

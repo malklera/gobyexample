@@ -18,8 +18,8 @@ func check(e error) {
 
 func main() {
 
-	// To start, here's how to dump a string (or just
-	// bytes) into a file.
+	// To start, here's how to dump bytes
+	// into a file.
 	d1 := []byte("hello\ngo\n")
 	path1 := filepath.Join(os.TempDir(), "dat1")
 	err := os.WriteFile(path1, d1, 0644)
@@ -59,4 +59,31 @@ func main() {
 	// been applied to the underlying writer.
 	w.Flush()
 
+	// check the written contents with
+	// $ cat /tmp/dat1
+	// $ cat /tmp/dat2
+
+	// lets play with permissions
+	// err = os.MkdirAll("/tmp/test1", 0666)
+	// check(err)
+	// this will panic, in unix you need execute permission to "enter" a directory
+	// then you have to account for umask, which i am not sure what it is
+	// outFile, err := os.Create("/tmp/test1/file1")
+	// check(err)
+	// defer outFile.Close()
+
+	err = os.MkdirAll("/tmp/test1", 0777)
+	check(err)
+	outFile, err := os.Create("/tmp/test1/file1")
+	check(err)
+	defer outFile.Close()
+
+	// NOTE: what happens if you defer file.Close() on a nil file?
+	// Nothing
+
+	file, err := os.Create("")
+	fmt.Println("file", file)
+	fmt.Println("err", err)
+	defer file.Close()
+	fmt.Println("file", file)
 }

@@ -21,11 +21,14 @@ func check(e error) {
 }
 
 func main() {
+
+	// Need a file to read first.
 	path := filepath.Join(os.TempDir(), "data")
 	dataFile, err := os.Create(path)
 	check(err)
 	_, err = dataFile.WriteString("hello\ngo\n")
 	check(err)
+
 	// Perhaps the most basic file reading task is
 	// slurping a file's entire contents into memory.
 	content, err := os.ReadFile(path)
@@ -47,7 +50,7 @@ func main() {
 	read5, err := file.Read(byte5)
 	check(err)
 	fmt.Printf("file.Read(make([]byte, 5))\n")
-	fmt.Printf("read '%d' bytes: '%s'\n", read5, string(byte5[:read5]))
+	fmt.Printf("tryRead '%d' bytes - readed '%d' bytes - string '%s'\n", len(byte5), read5, string(byte5[:read5]))
 	fmt.Println()
 
 	// You can also `Seek` to a known location in the file
