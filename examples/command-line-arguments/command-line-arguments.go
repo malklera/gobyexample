@@ -22,7 +22,7 @@ func main() {
 	// You can get individual args with normal indexing.
 	arg := os.Args[3]
 
-	fmt.Println(argsWithProg)
-	fmt.Println(argsWithoutProg)
-	fmt.Println(arg)
+	fmt.Println("os.Args:", argsWithProg)
+	fmt.Println("os.Args[1:]:", argsWithoutProg)
+	fmt.Println("os.Args[3]:", arg)
 }

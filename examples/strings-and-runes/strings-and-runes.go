@@ -30,7 +30,7 @@ func main() {
 	// Indexing into a string produces the raw byte values at
 	// each index. This loop generates the hex values of all
 	// the bytes that constitute the code points in `s`.
-	for i := 0; i < len(s); i++ {
+	for i := range len(s) {
 		fmt.Printf("%x ", s[i])
 	}
 	fmt.Println()
@@ -77,9 +77,10 @@ func examineRune(r rune) {
 
 	// Values enclosed in single quotes are _rune literals_. We
 	// can compare a `rune` value to a rune literal directly.
-	if r == 't' {
+	switch r {
+	case 't':
 		fmt.Println("found tee")
-	} else if r == 'ส' {
+	case 'ส':
 		fmt.Println("found so sua")
 	}
 }
